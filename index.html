@@ -1,0 +1,1547 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Red Sea Coral Guardian | حارس شعاب البحر الأحمر</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Cairo (for Arabic) -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        seaDeep: '#042f49',
+                        seaMid: '#006994',
+                        seaLight: '#00a8cc',
+                        coralPink: '#ff6b6b',
+                        coralOrange: '#ff8e53',
+                        sandGold: '#f4a261',
+                        sandLight: '#fdf8f5',
+                        emeraldEco: '#2a9d8f'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        arabic: ['Cairo', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f7fa;
+            transition: all 0.3s ease;
+        }
+        body.rtl {
+            font-family: 'Cairo', sans-serif;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e2e8f0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #006994;
+            border-radius: 10px;
+        }
+        .wave-bg {
+            background: linear-gradient(135deg, #042f49 0%, #006994 60%, #00a8cc 100%);
+        }
+        .card-hover {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px -5px rgba(0, 105, 148, 0.15);
+        }
+    </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col">
+
+    <!-- Top Navigation Bar -->
+    <header class="wave-bg text-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+            <!-- Brand / Logo -->
+            <div class="flex items-center space-x-3 rtl:space-x-reverse">
+                <div class="bg-white/20 p-2.5 rounded-xl backdrop-blur-sm border border-white/30">
+                    <i class="fa-solid fa-water text-2xl text-coralOrange"></i>
+                </div>
+                <div>
+                    <h1 class="font-bold text-lg sm:text-xl leading-tight tracking-wide" data-i18n="appTitle">Red Sea Coral Guardian</h1>
+                    <p class="text-xs text-cyan-200" data-i18n="appSubtitle">Saudi Sustainable Fishing Initiative</p>
+                </div>
+            </div>
+
+            <!-- Right Controls: Language Toggle & Points -->
+            <div class="flex items-center space-x-3 rtl:space-x-reverse">
+                <!-- Guardian Score Badge -->
+                <div class="hidden sm:flex items-center bg-seaDeep/60 px-3 py-1.5 rounded-full border border-cyan-400/30">
+                    <i class="fa-solid fa-award text-sandGold mr-1.5 rtl:ml-1.5 rtl:mr-0"></i>
+                    <span class="text-xs font-semibold" id="headerPoints">0</span>
+                    <span class="text-xs text-cyan-200 ml-1 rtl:mr-1 rtl:ml-0" data-i18n="pts">Pts</span>
+                </div>
+
+                <!-- Language Switcher Button -->
+                <button id="langToggle" onclick="toggleLanguage()" class="bg-white text-seaDeep hover:bg-cyan-50 font-bold py-2 px-4 rounded-xl shadow-md transition flex items-center space-x-2 rtl:space-x-reverse text-sm cursor-pointer">
+                    <i class="fa-solid fa-globe text-seaMid"></i>
+                    <span id="langBtnText">العربية</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs (Mobile & Desktop) -->
+        <nav class="bg-seaDeep/40 backdrop-blur-md border-t border-white/10">
+            <div class="max-w-6xl mx-auto px-2 flex justify-around sm:justify-start sm:space-x-4 rtl:space-x-reverse overflow-x-auto">
+                <button onclick="switchTab('learn')" id="tab-learn" class="nav-tab active-tab py-3 px-4 text-sm font-semibold border-b-4 border-coralOrange text-white flex items-center space-x-2 rtl:space-x-reverse whitespace-nowrap">
+                    <i class="fa-solid fa-book-open"></i>
+                    <span data-i18n="tabLearn">Learn & Protect</span>
+                </button>
+                <button onclick="switchTab('zones')" id="tab-zones" class="nav-tab py-3 px-4 text-sm font-semibold border-b-4 border-transparent text-cyan-200 hover:text-white flex items-center space-x-2 rtl:space-x-reverse whitespace-nowrap">
+                    <i class="fa-solid fa-map-location-dot"></i>
+                    <span data-i18n="tabZones">Red Sea Zones</span>
+                </button>
+                <button onclick="switchTab('species')" id="tab-species" class="nav-tab py-3 px-4 text-sm font-semibold border-b-4 border-transparent text-cyan-200 hover:text-white flex items-center space-x-2 rtl:space-x-reverse whitespace-nowrap">
+                    <i class="fa-solid fa-fish-fins"></i>
+                    <span data-i18n="tabSpecies">Catch Guide</span>
+                </button>
+                <button onclick="switchTab('quiz')" id="tab-quiz" class="nav-tab py-3 px-4 text-sm font-semibold border-b-4 border-transparent text-cyan-200 hover:text-white flex items-center space-x-2 rtl:space-x-reverse whitespace-nowrap">
+                    <i class="fa-solid fa-certificate"></i>
+                    <span data-i18n="tabQuiz">Guardian Quiz</span>
+                </button>
+                <button onclick="switchTab('live')" id="tab-live" class="nav-tab py-3 px-4 text-sm font-semibold border-b-4 border-transparent text-cyan-200 hover:text-white flex items-center space-x-2 rtl:space-x-reverse whitespace-nowrap">
+                    <i class="fa-solid fa-microphone-lines text-coralOrange"></i>
+                    <span data-i18n="tabLive">Talk to Nakhuda AI</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-6">
+
+        <!-- Hero Welcome Banner -->
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80 mb-6 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="space-y-2 max-w-2xl">
+                <span class="inline-block bg-emeraldEco/10 text-emeraldEco font-bold text-xs px-3 py-1 rounded-full uppercase tracking-wider" data-i18n="heroBadge">
+                    Vision 2030 Marine Stewardship
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-seaDeep" data-i18n="heroTitle">
+                    Protecting Our Coral Reefs Secures Our Future Catch
+                </h2>
+                <p class="text-slate-600 text-sm sm:text-base leading-relaxed" data-i18n="heroDesc">
+                    Healthy coral reefs in the Saudi Red Sea are nurseries for Najil, Hamour, and Shaour. Learn simple, practical techniques to anchor safely, avoid reef damage, and follow MEWA sustainable fishing guidelines.
+                </p>
+            </div>
+            <!-- Interactive Audio Guide Simulator Box -->
+            <div class="w-full md:w-auto bg-gradient-to-br from-seaDeep to-seaMid text-white p-4 rounded-2xl shadow-md flex-shrink-0 flex flex-col items-center text-center min-w-[240px]">
+                <div class="w-12 h-12 rounded-full bg-white/20 flex items-center justify-center mb-2">
+                    <i class="fa-solid fa-volume-high text-xl text-sandGold"></i>
+                </div>
+                <p class="text-xs font-medium text-cyan-100 mb-2" data-i18n="audioPrompt">Listen to Captain's Tip</p>
+                <button onclick="playVoiceTip()" id="audioBtn" class="bg-coralOrange hover:bg-coralPink text-white font-bold py-2 px-5 rounded-xl text-sm shadow transition flex items-center space-x-2 rtl:space-x-reverse cursor-pointer">
+                    <i class="fa-solid fa-play" id="audioIcon"></i>
+                    <span data-i18n="playTipBtn">Play Voice Tip</span>
+                </button>
+                <p id="audioStatus" class="text-[11px] text-cyan-200 mt-2 h-4"></p>
+            </div>
+        </div>
+
+        <!-- TAB 1: LEARN & PROTECT (Best Practices) -->
+        <section id="section-learn" class="tab-section space-y-6">
+            <div class="flex items-center justify-between">
+                <h3 class="text-xl font-bold text-seaDeep flex items-center gap-2">
+                    <i class="fa-solid fa-shield-heart text-coralPink"></i>
+                    <span data-i18n="learnHeading">Essential Reef Protection Practices</span>
+                </h3>
+                <span class="text-xs text-slate-500 font-medium" data-i18n="tapCardHint">Tap cards for details</span>
+            </div>
+
+            <!-- Interactive Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="learningCardsContainer">
+                <!-- Cards injected via JS -->
+            </div>
+
+            <!-- Anchor Drop Simulator Mini-Tool -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 mt-8">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                    <div class="space-y-3 flex-1">
+                        <div class="inline-flex items-center gap-2 bg-amber-100 text-amber-800 px-3 py-1 rounded-full text-xs font-bold">
+                            <i class="fa-solid fa-anchor"></i>
+                            <span data-i18n="simBadge">Interactive Practice</span>
+                        </div>
+                        <h4 class="text-xl font-bold text-seaDeep" data-i18n="simTitle">Where Should You Drop Your Anchor?</h4>
+                        <p class="text-sm text-slate-600" data-i18n="simDesc">
+                            Test your anchoring decision! Select the seabed zone below to see how your boat's anchor affects the Red Sea ecosystem.
+                        </p>
+                        <div class="flex flex-wrap gap-3 pt-2">
+                            <button onclick="testAnchor('coral')" class="bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-300 font-semibold py-2.5 px-4 rounded-xl text-sm transition cursor-pointer">
+                                <i class="fa-solid fa-bahai mr-1 rtl:ml-1"></i> <span data-i18n="btnCoralZone">Drop on Colorful Reef</span>
+                            </button>
+                            <button onclick="testAnchor('sand')" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-300 font-semibold py-2.5 px-4 rounded-xl text-sm transition cursor-pointer">
+                                <i class="fa-solid fa-umbrella-beach mr-1 rtl:ml-1"></i> <span data-i18n="btnSandZone">Drop on White Sand Patch</span>
+                            </button>
+                            <button onclick="testAnchor('buoy')" class="bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-300 font-semibold py-2.5 px-4 rounded-xl text-sm transition cursor-pointer">
+                                <i class="fa-solid fa-life-ring mr-1 rtl:ml-1"></i> <span data-i18n="btnBuoyZone">Use Mooring Buoy</span>
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Simulation Feedback Box -->
+                    <div id="anchorFeedbackBox" class="w-full md:w-96 bg-slate-50 border-2 border-dashed border-slate-300 rounded-2xl p-5 text-center transition-all">
+                        <i class="fa-solid fa-compass text-3xl text-slate-400 mb-2"></i>
+                        <p class="text-sm font-medium text-slate-500" data-i18n="simDefaultText">Choose an anchoring option to see the underwater impact.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: RED SEA ZONES & REGULATIONS -->
+        <section id="section-zones" class="tab-section hidden space-y-6">
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                <h3 class="text-xl font-bold text-seaDeep mb-2 flex items-center gap-2">
+                    <i class="fa-solid fa-map text-seaMid"></i>
+                    <span data-i18n="zonesHeading">Saudi Red Sea Marine Zones & Seasonal Rules</span>
+                </h3>
+                <p class="text-sm text-slate-600 mb-6" data-i18n="zonesSub">
+                    Select a region along the Saudi Red Sea coast to view local coral conservation zones, mooring buoy locations, and seasonal fishing bans.
+                </p>
+
+                <!-- Region Selector Buttons -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+                    <button onclick="selectRegion('tabuk')" id="reg-tabuk" class="reg-btn bg-seaDeep text-white p-3 rounded-xl font-bold text-sm text-center shadow transition cursor-pointer">
+                        <i class="fa-solid fa-location-dot block text-lg mb-1 text-coralOrange"></i>
+                        <span data-i18n="regTabuk">Tabuk / NEOM / Umluj</span>
+                    </button>
+                    <button onclick="selectRegion('yanbu')" id="reg-yanbu" class="reg-btn bg-slate-100 hover:bg-slate-200 text-slate-700 p-3 rounded-xl font-bold text-sm text-center transition cursor-pointer">
+                        <i class="fa-solid fa-location-dot block text-lg mb-1 text-seaMid"></i>
+                        <span data-i18n="regYanbu">Yanbu & Al-Rais</span>
+                    </button>
+                    <button onclick="selectRegion('jeddah')" id="reg-jeddah" class="reg-btn bg-slate-100 hover:bg-slate-200 text-slate-700 p-3 rounded-xl font-bold text-sm text-center transition cursor-pointer">
+                        <i class="fa-solid fa-location-dot block text-lg mb-1 text-seaMid"></i>
+                        <span data-i18n="regJeddah">Jeddah & Thuwal</span>
+                    </button>
+                    <button onclick="selectRegion('farasan')" id="reg-farasan" class="reg-btn bg-slate-100 hover:bg-slate-200 text-slate-700 p-3 rounded-xl font-bold text-sm text-center transition cursor-pointer">
+                        <i class="fa-solid fa-location-dot block text-lg mb-1 text-seaMid"></i>
+                        <span data-i18n="regFarasan">Jazan & Farasan Islands</span>
+                    </button>
+                </div>
+
+                <!-- Dynamic Region Info Card -->
+                <div id="regionDetailsContainer" class="bg-gradient-to-r from-sky-50 to-cyan-50 border border-cyan-200 rounded-2xl p-6">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <!-- Emergency & Reporting Hotline -->
+            <div class="bg-rose-50 border border-rose-200 rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-4">
+                    <div class="bg-rose-600 text-white w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 shadow">
+                        <i class="fa-solid fa-phone-volume text-xl"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-rose-900" data-i18n="reportTitle">Report Ghost Nets or Coral Damage</h4>
+                        <p class="text-xs sm:text-sm text-rose-700" data-i18n="reportDesc">Help keep the Red Sea clean. Report abandoned fishing nets or illegal anchoring directly to environmental authorities.</p>
+                    </div>
+                </div>
+                <button onclick="showReportModal()" class="bg-rose-600 hover:bg-rose-700 text-white font-bold py-2.5 px-5 rounded-xl text-sm shadow transition whitespace-nowrap cursor-pointer">
+                    <i class="fa-solid fa-triangle-exclamation mr-1 rtl:ml-1"></i>
+                    <span data-i18n="reportBtn">Log Environmental Report</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- TAB 3: SUSTAINABLE CATCH GUIDE -->
+        <section id="section-species" class="tab-section hidden space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                    <h3 class="text-xl font-bold text-seaDeep flex items-center gap-2">
+                        <i class="fa-solid fa-ruler-horizontal text-emeraldEco"></i>
+                        <span data-i18n="speciesHeading">Red Sea Fish Size & Reef Role Guide</span>
+                    </h3>
+                    <p class="text-sm text-slate-600" data-i18n="speciesSub">
+                        Knowing minimum catch sizes and reef-cleaning species ensures fish populations multiply every year.
+                    </p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="speciesContainer">
+                <!-- Species cards injected by JS -->
+            </div>
+        </section>
+
+        <!-- TAB 4: GUARDIAN CERTIFICATION QUIZ -->
+        <section id="section-quiz" class="tab-section hidden">
+            <div class="max-w-2xl mx-auto bg-white rounded-2xl p-6 sm:p-8 shadow-md border border-slate-200">
+                <div class="text-center mb-6">
+                    <div class="w-16 h-16 bg-amber-100 text-sandGold rounded-2xl flex items-center justify-center mx-auto mb-3 shadow-inner">
+                        <i class="fa-solid fa-medal text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-extrabold text-seaDeep" data-i18n="quizTitle">Red Sea Coral Guardian Quiz</h3>
+                    <p class="text-sm text-slate-600 mt-1" data-i18n="quizSub">Answer 4 quick questions to earn your Sustainable Fisherman Badge!</p>
+                </div>
+
+                <!-- Quiz Container -->
+                <div id="quizContent" class="space-y-6">
+                    <!-- Dynamic Quiz Questions -->
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 5: REAL-TIME VOICE CONVERSATION (GEMINI LIVE API) -->
+        <section id="section-live" class="tab-section hidden">
+            <div class="max-w-3xl mx-auto bg-white rounded-2xl p-6 sm:p-8 shadow-md border border-slate-200 space-y-6">
+                <div class="text-center space-y-2">
+                    <span class="inline-flex items-center gap-1.5 bg-coralOrange/15 text-coralPink font-bold text-xs px-3 py-1 rounded-full uppercase tracking-wider">
+                        <i class="fa-solid fa-wave-square"></i>
+                        <span data-i18n="liveBadge">Hands-Free Boat Assistant • Gemini Live</span>
+                    </span>
+                    <h3 class="text-2xl font-extrabold text-seaDeep" data-i18n="liveTitle">Talk to Nakhuda AI (نوخذة الذكي)</h3>
+                    <p class="text-sm text-slate-600 max-w-xl mx-auto" data-i18n="liveSub">
+                        Have a live voice conversation in Arabic or English! Ask about minimum fish lengths, seasonal bans in Tabuk/Umluj/Jeddah, safe anchoring, or coral identification while keeping your hands on the wheel.
+                    </p>
+                </div>
+
+                <!-- Live Audio Visualizer & Mic Control -->
+                <div class="bg-gradient-to-br from-seaDeep via-seaMid to-seaDeep rounded-2xl p-6 sm:p-8 text-white text-center relative overflow-hidden shadow-inner">
+                    <div class="relative z-10 flex flex-col items-center space-y-5">
+                        <!-- Animated Pulse Ring -->
+                        <div id="livePulseRing" class="w-24 h-24 rounded-full bg-white/15 border-2 border-cyan-300/40 flex items-center justify-center transition-all duration-300">
+                            <i id="liveMicIcon" class="fa-solid fa-microphone-slash text-4xl text-cyan-200"></i>
+                        </div>
+
+                        <div>
+                            <p id="liveStatusText" class="font-bold text-lg text-white" data-i18n="liveReady">Ready to Connect</p>
+                            <p id="liveSubStatus" class="text-xs text-cyan-200 mt-1" data-i18n="liveHint">Tap Start Voice Call and speak naturally in Saudi Arabic or English</p>
+                        </div>
+
+                        <!-- Start / Stop Voice Session Buttons -->
+                        <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+                            <button id="startLiveBtn" onclick="startLiveVoiceSession()" class="bg-emeraldEco hover:bg-teal-600 text-white font-bold py-3 px-6 rounded-xl shadow-lg transition flex items-center gap-2 cursor-pointer">
+                                <i class="fa-solid fa-phone"></i>
+                                <span data-i18n="startCallBtn">Start Live Voice Call</span>
+                            </button>
+                            <button id="stopLiveBtn" onclick="stopLiveVoiceSession()" class="hidden bg-rose-600 hover:bg-rose-700 text-white font-bold py-3 px-6 rounded-xl shadow-lg transition flex items-center gap-2 cursor-pointer">
+                                <i class="fa-solid fa-phone-slash"></i>
+                                <span data-i18n="endCallBtn">End Call</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Voice Prompt Suggestions -->
+                <div class="space-y-2">
+                    <p class="text-xs font-bold text-slate-500 uppercase tracking-wider" data-i18n="samplePromptsTitle">Try asking out loud (or tap to send via text):</p>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="sendQuickLiveText('What is the minimum legal size for Najil and when is the spawning ban?')" class="text-xs bg-slate-100 hover:bg-sky-100 text-slate-700 font-semibold py-2 px-3 rounded-xl transition cursor-pointer">
+                            "What is the minimum size for Najil?"
+                        </button>
+                        <button onclick="sendQuickLiveText('كيف أعرف مكان الإرساء الآمن في أملج بدون ما أكسر المرجان؟')" class="text-xs bg-slate-100 hover:bg-sky-100 text-slate-700 font-semibold py-2 px-3 rounded-xl transition cursor-pointer font-arabic">
+                            "كيف أعرف مكان الإرساء الآمن في أملج؟"
+                        </button>
+                        <button onclick="sendQuickLiveText('Why should we protect Hareed parrotfish on the reef?')" class="text-xs bg-slate-100 hover:bg-sky-100 text-slate-700 font-semibold py-2 px-3 rounded-xl transition cursor-pointer">
+                            "Why protect Hareed parrotfish?"
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Live Transcription Log -->
+                <div class="border border-slate-200 rounded-2xl bg-slate-50 p-4">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold text-seaDeep uppercase flex items-center gap-1.5">
+                            <i class="fa-solid fa-closed-captioning text-seaMid"></i>
+                            <span data-i18n="transcriptTitle">Live Conversation Transcript</span>
+                        </span>
+                        <button onclick="clearTranscript()" class="text-xs text-slate-400 hover:text-slate-600 cursor-pointer" data-i18n="clearBtn">Clear</button>
+                    </div>
+                    <div id="liveTranscriptBox" class="h-44 overflow-y-auto space-y-2 text-sm p-2 bg-white rounded-xl border border-slate-100">
+                        <p class="text-xs text-slate-400 italic text-center py-8" data-i18n="transcriptEmpty">Your live conversation with Nakhuda AI will appear here...</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Custom Modal for Detailed Learning / Reporting -->
+    <div id="appModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 transform transition-all">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+                <h4 id="modalTitle" class="text-lg font-bold text-seaDeep">Title</h4>
+                <button onclick="closeModal()" class="text-slate-400 hover:text-slate-700 p-1 rounded-lg cursor-pointer">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+            <div id="modalBody" class="text-sm text-slate-600 space-y-4">
+                <!-- Dynamic Modal Content -->
+            </div>
+            <div class="mt-6 flex justify-end">
+                <button onclick="closeModal()" class="bg-seaMid hover:bg-seaDeep text-white font-bold py-2 px-6 rounded-xl text-sm transition cursor-pointer" data-i18n="closeBtn">
+                    Got It
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-seaDeep text-cyan-200/80 py-6 mt-12 border-t border-white/10">
+        <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between text-xs gap-4">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-anchor text-coralOrange"></i>
+                <span data-i18n="footerText">Dedicated to the Fishermen of the Saudi Red Sea Coast • Sustainable Marine Future</span>
+            </div>
+            <div>
+                <span class="bg-white/10 px-3 py-1 rounded-full text-white" data-i18n="footerEmergency">MEWA / Coast Guard Env. Line: 994 / 911</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Application Logic & Bilingual Data -->
+    <script>
+        // Current State
+        let currentLang = 'en';
+        let guardianPoints = 0;
+        let currentRegion = 'tabuk';
+        let quizStep = 0;
+        let quizScore = 0;
+
+        // Translations Dictionary
+        const i18n = {
+            en: {
+                appTitle: "Red Sea Coral Guardian",
+                appSubtitle: "Saudi Sustainable Fishing Initiative",
+                pts: "Pts",
+                tabLearn: "Learn & Protect",
+                tabZones: "Red Sea Zones",
+                tabSpecies: "Catch Guide",
+                tabQuiz: "Guardian Quiz",
+                tabLive: "Talk to Nakhuda AI",
+                heroBadge: "Vision 2030 Marine Stewardship",
+                heroTitle: "Protecting Our Coral Reefs Secures Our Future Catch",
+                heroDesc: "Healthy coral reefs in the Saudi Red Sea are nurseries for Najil, Hamour, and Shaour. Learn simple, practical techniques to anchor safely, avoid reef damage, and follow MEWA sustainable fishing guidelines.",
+                audioPrompt: "Listen to Captain's Tip",
+                playTipBtn: "Play Voice Tip",
+                learnHeading: "Essential Reef Protection Practices",
+                tapCardHint: "Tap cards for details",
+                simBadge: "Interactive Practice",
+                simTitle: "Where Should You Drop Your Anchor?",
+                simDesc: "Test your anchoring decision! Select the seabed zone below to see how your boat's anchor affects the Red Sea ecosystem.",
+                btnCoralZone: "Drop on Colorful Reef",
+                btnSandZone: "Drop on White Sand Patch",
+                btnBuoyZone: "Use Mooring Buoy",
+                simDefaultText: "Choose an anchoring option to see the underwater impact.",
+                zonesHeading: "Saudi Red Sea Marine Zones & Seasonal Rules",
+                zonesSub: "Select a region along the Saudi Red Sea coast to view local coral conservation zones, mooring buoy locations, and seasonal fishing bans.",
+                regTabuk: "Tabuk / NEOM / Umluj",
+                regYanbu: "Yanbu & Al-Rais",
+                regJeddah: "Jeddah & Thuwal",
+                regFarasan: "Jazan & Farasan Islands",
+                reportTitle: "Report Ghost Nets or Coral Damage",
+                reportDesc: "Help keep the Red Sea clean. Report abandoned fishing nets or illegal anchoring directly to environmental authorities.",
+                reportBtn: "Log Environmental Report",
+                speciesHeading: "Red Sea Fish Size & Reef Role Guide",
+                speciesSub: "Knowing minimum catch sizes and reef-cleaning species ensures fish populations multiply every year.",
+                quizTitle: "Red Sea Coral Guardian Quiz",
+                quizSub: "Answer 4 quick questions to earn your Sustainable Fisherman Badge!",
+                closeBtn: "Got It",
+                footerText: "Dedicated to the Fishermen of the Saudi Red Sea Coast • Sustainable Marine Future",
+                footerEmergency: "MEWA / Coast Guard Env. Line: 994 / 911",
+                liveBadge: "Hands-Free Boat Assistant • Gemini Live",
+                liveTitle: "Talk to Nakhuda AI (نوخذة الذكي)",
+                liveSub: "Have a live voice conversation in Arabic or English! Ask about minimum fish lengths, seasonal bans in Tabuk/Umluj/Jeddah, safe anchoring, or coral identification while keeping your hands on the wheel.",
+                liveReady: "Ready to Connect",
+                liveHint: "Tap Start Voice Call and speak naturally in Saudi Arabic or English",
+                startCallBtn: "Start Live Voice Call",
+                endCallBtn: "End Call",
+                samplePromptsTitle: "Try asking out loud (or tap to send via text):",
+                transcriptTitle: "Live Conversation Transcript",
+                clearBtn: "Clear",
+                transcriptEmpty: "Your live conversation with Nakhuda AI will appear here..."
+            },
+            ar: {
+                appTitle: "حارس شعاب البحر الأحمر",
+                appSubtitle: "مبادرة الصيد المستدام في المملكة",
+                pts: "نقطة",
+                tabLearn: "تعلّم واحمِ",
+                tabZones: "مناطق البحر الأحمر",
+                tabSpecies: "دليل الصيد",
+                tabQuiz: "اختبار الحارس",
+                tabLive: "تحدث مع النوخذة الذكي",
+                heroBadge: "رؤية 2030 لحماية البيئة البحرية",
+                heroTitle: "حماية الشعاب المرجانية تضمن رزقنا ومستقبل صيدنا",
+                heroDesc: "الشعاب المرجانية السليمة في البحر الأحمر هي الحاضنة الأساسية للناجل والهامور والشعور. تعرّف على طرق الإرساء الآمن، وتجنب تدمير المرجان، واتبع إرشادات وزارة البيئة والمياه والزراعة.",
+                audioPrompt: "استمع لنصيحة النوخذة",
+                playTipBtn: "تشغيل النصيحة الصوتية",
+                learnHeading: "ممارسات أساسية لحماية الشعاب المرجانية",
+                tapCardHint: "اضغط على البطاقة للتفاصيل",
+                simBadge: "تدريب تفاعلي",
+                simTitle: "أين يجب أن تُلقي المرساة (البروسي)؟",
+                simDesc: "اختبر قرارك في الإرساء! اختر نوع القاع أدناه لترى تأثير المرساة على البيئة البحرية في البحر الأحمر.",
+                btnCoralZone: "الإرساء فوق الشعب المرجانية",
+                btnSandZone: "الإرساء في بقعة رملية بيضاء",
+                btnBuoyZone: "الربط في عوامة الإرساء",
+                simDefaultText: "اختر طريقة إرساء لمشاهدة التأثير تحت الماء.",
+                zonesHeading: "مناطق البحر الأحمر ومواسم حظر الصيد",
+                zonesSub: "اختر المنطقة على ساحل البحر الأحمر لمعرفة مناطق المحميات المرجانية، مواقع العوامات، ومواسم المنع.",
+                regTabuk: "تبوك / نيوم / أملج",
+                regYanbu: "ينبع والرايس",
+                regJeddah: "جدة وثول",
+                regFarasan: "جازان وجزر فرسان",
+                reportTitle: "الإبلاغ عن الشباك المهجورة أو تضرر المرجان",
+                reportDesc: "ساهم في نظافة البحر الأحمر. أبلغ عن شباك الصيد المهجورة أو التعدي على الشعاب المرجانية.",
+                reportBtn: "تسجيل بلاغ بيئي",
+                speciesHeading: "دليل أحجام الأسماك ودورها في الشعاب",
+                speciesSub: "معرفة الحد الأدنى لأحجام الصيد والأسماك المنظفة للشعاب يضمن تكاثر الأسماك كل عام.",
+                quizTitle: "اختبار حارس شعاب البحر الأحمر",
+                quizSub: "أجب على 4 أسئلة سريعة للحصول على شارة الصياد المستدام!",
+                closeBtn: "فهمت ذلك",
+                footerText: "مُهدى لصيادي ساحل البحر الأحمر في المملكة العربية السعودية • مستقبل بحري مستدام",
+                footerEmergency: "طوارئ البيئة / حرس الحدود: 994 / 911",
+                liveBadge: "مساعد صوتي للقارب • Gemini Live",
+                liveTitle: "تحدث مع النوخذة الذكي (Nakhuda AI)",
+                liveSub: "أجرِ محادثة صوتية مباشرة باللهجة السعودية أو الإنجليزية! اسأل عن أحجام الأسماك المسموحة، مواسم الحظر في تبوك وأملج وجدة، أو طرق الإرساء الآمن دون استخدام يديك.",
+                liveReady: "جاهز للاتصال الصوتي",
+                liveHint: "اضغط على بدء المكالمة الصوتية وتحدث بشكل طبيعي",
+                startCallBtn: "بدء المكالمة الصوتية المباشرة",
+                endCallBtn: "إنهاء المكالمة",
+                samplePromptsTitle: "جرّب أن تسأل بصوتك (أو اضغط لإرسال السؤال نصياً):",
+                transcriptTitle: "النص المباشر للمحادثة",
+                clearBtn: "مسح",
+                transcriptEmpty: "ستظهر هنا ترجمة ونص محادثتك المباشرة مع النوخذة الذكي..."
+            }
+        };
+
+        // Learning Cards Data
+        const learningModules = [
+            {
+                id: 'anchoring',
+                icon: 'fa-anchor',
+                color: 'bg-sky-100 text-sky-700',
+                en: {
+                    title: 'Safe Sand Anchoring',
+                    summary: 'Never drop anchors directly onto living coral reefs. One anchor drop can destroy 50 years of coral growth.',
+                    detailTitle: 'How to Anchor Without Harming Reefs',
+                    detailBody: '1. Look for light-colored sandy patches (white/turquoise water) away from dark coral heads.\n2. Use installed mooring buoys wherever available (such as in Umluj, Yanbu, and Jeddah).\n3. Ensure your anchor chain does not drag across coral when the wind or tide shifts.'
+                },
+                ar: {
+                    title: 'الإرساء الآمن في الرمل',
+                    summary: 'لا تُلقِ المرساة أبداً فوق الشعاب المرجانية الحية. ضربة مرساة واحدة قد تدمر 50 عاماً من نمو المرجان.',
+                    detailTitle: 'كيف تُرسي قاربك دون الإضرار بالشعاب؟',
+                    detailBody: '١. ابحث عن البقع الرملية الفاتحة (المياه الفيروزية الفاتحة) بعيداً عن كتل المرجان الداكنة.\n٢. استخدم عوامات الإرساء المخصصة أينما توفرت (كما في أملج وينبع وجدة).\n٣. تأكد من أن سلسلة المرساة لا تسحب فوق المرجان عند تغير اتجاه الرياح أو التيار.'
+                }
+            },
+            {
+                id: 'nets',
+                icon: 'fa-net-wired',
+                color: 'bg-amber-100 text-amber-700',
+                en: {
+                    title: 'Preventing Ghost Nets',
+                    summary: 'Abandoned or snagged nets keep trapping fish and suffocating corals for decades.',
+                    detailTitle: 'Managing Nets & Traps (Sakhawi)',
+                    detailBody: '1. Never set gillnets directly over branching corals.\n2. Use biodegradable escape panels on wire fish traps (Sakhawi) so trapped fish can escape if the trap is lost.\n3. Mark your traps with clear surface buoys and retrieve them before rough weather.'
+                },
+                ar: {
+                    title: 'منع الشباك المهجورة (الأشباح)',
+                    summary: 'الشباك العالقة أو المهجورة تستمر في قتل الأسماك وخنق الشعاب المرجانية لعقود طويلة.',
+                    detailTitle: 'إدارة الشباك والصخاوي بمسؤولية',
+                    detailBody: '١. لا تنصب الشباك الخيشومية مباشرة فوق الشعاب المرجانية المتفرعة.\n٢. استخدم فتحات هروب قابلة للتحلل في الصخاوي (القراقير) حتى تتمكن الأسماك من الخروج إذا فُقدت الصخوة.\n٣. ضع علامات واضحة على مصائدك وارفعها قبل تقلبات الطقس.'
+                }
+            },
+            {
+                id: 'parrotfish',
+                icon: 'fa-fish',
+                color: 'bg-emerald-100 text-emerald-700',
+                en: {
+                    title: 'Protect Reef Cleaners',
+                    summary: 'Parrotfish (Hareed) eat algae that would otherwise smother and kill Red Sea corals.',
+                    detailTitle: 'Why Parrotfish (Hareed) Keep Reefs Alive',
+                    detailBody: 'Parrotfish (الحريد) graze on fast-growing seaweed and algae on coral reefs. Without Hareed, algae covers the coral and blocks sunlight, causing the reef to die and commercial fish like Najil to leave the area. Catching Hareed responsibly ensures healthy reefs!'
+                },
+                ar: {
+                    title: 'حماية الأسماك المنظفة للشعاب',
+                    summary: 'سمك الحريد يأكل الطحالب الضارة التي تخنق الشعاب المرجانية في البحر الأحمر وتقتلها.',
+                    detailTitle: 'لماذا يحافظ سمك الحريد على حياة المرجان؟',
+                    detailBody: 'يتغذى سمك الحريد على الطحالب سريعة النمو فوق الشعاب المرجانية. بدون الحريد، تغطي الطحالب المرجان وتحجب عنه ضوء الشمس فيموت المرجان وتهجر الأسماك التجارية مثل الناجل المنطقة. الحفاظ على الحريد يعني بقاء الشعاب حية!'
+                }
+            },
+            {
+                id: 'spawning',
+                icon: 'fa-calendar-check',
+                color: 'bg-rose-100 text-rose-700',
+                en: {
+                    title: 'Respect Spawning Seasons',
+                    summary: 'Seasonal bans (especially for Najil & Taradi) allow fish to lay millions of eggs.',
+                    detailTitle: 'Why Seasonal Bans Multiply Your Catch',
+                    detailBody: 'During spring (typically April–May), groupers like Najil and Taradi gather in large numbers to spawn. Fishing during this window removes breeding parents before they reproduce. Respecting MEWA seasonal closures ensures abundant adult fish in summer and autumn.'
+                },
+                ar: {
+                    title: 'احترام مواسم التكاثر والحظر',
+                    summary: 'مواسم المنع (خاصة للناجل والطرادي) تمنح الأسماك فرصة لوضع ملايين البيوض.',
+                    detailTitle: 'لماذا تضاعف مواسم الحظر محصول صيدك؟',
+                    detailBody: 'خلال فصل الربيع (عادة أبريل ومايو)، تتجمع أسماك الهامور والناجل والطرادي للتكاثر. الصيد في هذه الفترة يقضي على الأمهات قبل التكاثر. الالتزام بمواسم حظر وزارة البيئة يضمن وفرة الأسماك الكبيرة طوال العام.'
+                }
+            },
+            {
+                id: 'waste',
+                icon: 'fa-recycle',
+                color: 'bg-purple-100 text-purple-700',
+                en: {
+                    title: 'Zero Plastic & Oil Discharge',
+                    summary: 'Plastic bags and bilge oil poison coral polyps and damage boat engines.',
+                    detailTitle: 'Clean Boat, Healthy Sea',
+                    detailBody: '1. Keep a dedicated trash bin on your boat and dispose of plastic bottles, bait bags, and old fishing lines at port bins.\n2. Maintain your outboard engine to prevent fuel and oil leaks in shallow reef lagoons.\n3. Never dump damaged batteries or fuel cans overboard.'
+                },
+                ar: {
+                    title: 'منع رمي البلاستيك والزيوت',
+                    summary: 'الأكياس البلاستيكية وزيوت المحركات تسمم المرجان وتضر بالثروة السمكية.',
+                    detailTitle: 'قارب نظيف يعني بحراً غنياً بالأسماك',
+                    detailBody: '١. خصص حاوية للنفايات في قاربك وتخلص من العلب البلاستيكية وأكياس الطعم والخيوط التالفة في حاويات المرسى.\n٢. حافظ على صيانة محرك القارب لمنع تسرب الوقود والزيوت في المناطق الضحلة.\n٣. لا تلقِ البطاريات التالفة أو عبوات الزيت في البحر أبداً.'
+                }
+            },
+            {
+                id: 'spearfishing',
+                icon: 'fa-ban',
+                color: 'bg-slate-200 text-slate-800',
+                en: {
+                    title: 'Banned Destructive Gear',
+                    summary: 'Spearfishing with scuba tanks, poisons, and small-mesh nets are strictly illegal.',
+                    detailTitle: 'Prohibited Fishing Methods in Saudi Arabia',
+                    detailBody: 'Under Saudi Fisheries Law:\n• Spearfishing using scuba equipment is strictly prohibited.\n• Using chemicals, bleach, or explosives destroys entire reef colonies and carries heavy fines.\n• Bottom trawling over coral habitats is banned to protect seabed nurseries.'
+                },
+                ar: {
+                    title: 'الأدوات المحظورة والمدمرة',
+                    summary: 'الصيد بالمسدس البحري مع أسطوانات الغوص والسموم والشباك الضيقة ممنوع نظاماً.',
+                    detailTitle: 'طرق الصيد الممنوعة في المملكة',
+                    detailBody: 'وفق نظام صيد واستثمار وحماية الثروات المائية الحية:\n• يُمنع منعاً باتاً الصيد بالبنادق البحرية باستخدام أسطوانات الغوص.\n• استخدام المواد الكيميائية أو المبيضات يدمر مستعمرات المرجان ويعرض مرتكبه لغرامات كبيرة.\n• يُمنع الجرف القاعي فوق البيئات المرجانية لحماية حاضنات الأسماك.'
+                }
+            }
+        ];
+
+        // Red Sea Regions Data
+        const regionsData = {
+            tabuk: {
+                en: {
+                    name: "Northern Red Sea: Tabuk, NEOM & Umluj",
+                    corals: "Home to pristine hard coral gardens, 100+ islands in Umluj, and rare deep-water corals.",
+                    rules: "Strict No-Take Marine Protected Areas (MPAs) around Red Sea Global & NEOM zones. Use designated mooring buoys near Umluj islands.",
+                    season: "Najil & Taradi spawning ban strictly enforced in April–May."
+                },
+                ar: {
+                    name: "شمال البحر الأحمر: تبوك، نيوم، وأملج",
+                    corals: "موطن لحدائق المرجان الصلب البكر، وأكثر من 100 جزيرة في أملج، وشعاب المياه العميقة النادرة.",
+                    rules: "توجد مناطق محمية بحرية يُمنع فيها الصيد تماماً ضمن نطاق البحر الأحمر ونيوم. يجب استخدام عوامات الإرساء المخصصة قرب جزر أملج.",
+                    season: "يُطبق حظر صيد الناجل والطرادي بصرامة خلال شهري أبريل ومايو."
+                }
+            },
+            yanbu: {
+                en: {
+                    name: "Central-North: Yanbu & Al-Rais",
+                    corals: "Famous for Seven Sisters reefs and extensive fringing reefs rich in grouper and snapper.",
+                    rules: "Avoid anchoring on outer reef drop-offs. Keep clear of shipping lanes and industrial port exclusion zones.",
+                    season: "Follow MEWA mesh-size limits for Sakhawi traps and seasonal grouper closures."
+                },
+                ar: {
+                    name: "الشمال الأوسط: ينبع والرايس",
+                    corals: "تشتهر بشعاب الأخوات السبع والشعاب الحافية الغنية بالهامور والبهار.",
+                    rules: "تجنب إلقاء المرساة على حواف الشعاب الخارجية. ابتعد عن ممرات السفن ومناطق الحظر قرب الموانئ.",
+                    season: "الالتزام بمقاسات فتحات الصخاوي المعتمدة من الوزارة ومواسم حظر الهامور."
+                }
+            },
+            jeddah: {
+                en: {
+                    name: "Central Red Sea: Jeddah, Thuwal & Al-Lith",
+                    corals: "High-diversity barrier reefs and mangrove nurseries along the coast.",
+                    rules: "High boat traffic requires extra caution near shallow reefs. Mooring buoys installed at popular fishing/diving reefs.",
+                    season: "Strict ban on catching juvenile fish and harvesting sea cucumbers or sea turtles."
+                },
+                ar: {
+                    name: "وسط البحر الأحمر: جدة، ثول، والليث",
+                    corals: "شعاب حاجزية عالية التنوع وغابات مانغروف تعمل كحاضنات لصغار الأسماك.",
+                    rules: "كثافة القوارب تتطلب حذراً إضافياً قرب الشعاب الضحلة. تتوفر عوامات إرساء في مواقع الشعاب الرئيسية.",
+                    season: "منع صارم لصيد الأسماك الصغيرة (الزريعة) أو جمع خيار البحر والسلاحف البحرية."
+                }
+            },
+            farasan: {
+                en: {
+                    name: "Southern Red Sea: Jazan & Farasan Islands",
+                    corals: "Farasan Banks & Islands Marine Sanctuary—vital nesting grounds for turtles and seabirds.",
+                    rules: "Protected sanctuary zones managed by NCW (National Center for Wildlife). Only traditional sustainable fishing allowed in designated zones.",
+                    season: "Seasonal shrimp trawling regulations apply; respect turtle nesting beaches."
+                },
+                ar: {
+                    name: "جنوب البحر الأحمر: جازان وجزر فرسان",
+                    corals: "محمية جزر فرسان البحرية — مواطن أساسية لتعشيش السلاحف والطيور البحرية والشعاب المرجانية.",
+                    rules: "مناطق محمية يديرها المركز الوطني لتنمية الحياة الفطرية. يُسمح بالصيد التقليدي المستدام فقط في المناطق المحددة.",
+                    season: "تُطبق مواسم تنظيم صيد الروبيان؛ يجب احترام شواطئ تعشيش السلاحف."
+                }
+            }
+        };
+
+        // Fish Species Guide Data
+        const speciesData = [
+            {
+                icon: "fa-fish-fins",
+                badgeColor: "bg-rose-100 text-rose-800",
+                en: {
+                    name: "Najil (Roving Coral Grouper)",
+                    arabicName: "الناجل",
+                    minSize: "Min Length: 40 cm",
+                    status: "High Value • Seasonal Ban",
+                    tip: "Never keep undersized Najil under 40 cm. Release juveniles gently using a wet towel so they grow into prime market fish."
+                },
+                ar: {
+                    name: "الناجل",
+                    arabicName: "Roving Coral Grouper",
+                    minSize: "الحد الأدنى للطول: 40 سم",
+                    status: "قيمة عالية • موسم حظر",
+                    tip: "لا تحتفظ بالناجل الصغير الأقل من 40 سم. أعد الصغار للبحر بلطف لتنمو وتصل لحجم تجاري ممتاز."
+                }
+            },
+            {
+                icon: "fa-fish",
+                badgeColor: "bg-emerald-100 text-emerald-800",
+                en: {
+                    name: "Hareed (Red Sea Parrotfish)",
+                    arabicName: "الحريد",
+                    minSize: "Min Length: 25 cm",
+                    status: "Coral Reef Protector",
+                    tip: "Hareed cleans algae off coral reefs. Limit catch quantities and never net them while they sleep in coral crevices at night."
+                },
+                ar: {
+                    name: "الحريد",
+                    arabicName: "Red Sea Parrotfish",
+                    minSize: "الحد الأدنى للطول: 25 سم",
+                    status: "حامي الشعاب المرجانية",
+                    tip: "ينظف الحريد الشعاب من الطحالب. قلل من صيده ولا تصطده بالشباك ليلاً أثناء نومه داخل تجاويف المرجان."
+                }
+            },
+            {
+                icon: "fa-fish-fins",
+                badgeColor: "bg-amber-100 text-amber-800",
+                en: {
+                    name: "Shaour (Spangled Emperor)",
+                    arabicName: "الشعور",
+                    minSize: "Min Length: 28 cm",
+                    status: "Reef & Sand Feeder",
+                    tip: "Feeds in sandy channels next to reefs. Use circle hooks to avoid deep hooking and allow easy release of small fish."
+                },
+                ar: {
+                    name: "الشعور",
+                    arabicName: "Spangled Emperor",
+                    minSize: "الحد الأدنى للطول: 28 سم",
+                    status: "يتغذى قرب الشعاب والرمل",
+                    tip: "يتغذى في القنوات الرملية بجانب الشعاب. استخدم السنارات الدائرية لتسهيل فك الأسماك الصغيرة وإعادتها."
+                }
+            },
+            {
+                icon: "fa-shrimp",
+                badgeColor: "bg-sky-100 text-sky-800",
+                en: {
+                    name: "Napoleon Wrasse (Tarbani)",
+                    arabicName: "الترباني",
+                    minSize: "Strictly Protected",
+                    status: "Endangered • Do Not Catch",
+                    tip: "This giant reef fish eats toxic Crown-of-Thorns starfish that destroy corals. Catching or selling Tarbani is prohibited."
+                },
+                ar: {
+                    name: "الترباني (نابليون)",
+                    arabicName: "Napoleon Wrasse",
+                    minSize: "محمي نظاماً بالكامل",
+                    status: "مهدد بالانقراض • ممنوع الصيد",
+                    tip: "تأكل هذه السمكة العملاقة نجم البحر الشوكي السام الذي يدمر المرجان. صيد أو بيع الترباني ممنوع نظاماً."
+                }
+            }
+        ];
+
+        // Quiz Questions Data
+        const quizQuestions = [
+            {
+                en: {
+                    q: "Where is the safest place to drop your anchor near a coral reef?",
+                    options: [
+                        "Directly on top of flat hard coral",
+                        "On a clear white sandy patch away from coral",
+                        "Over branching coral so it holds tight"
+                    ],
+                    correct: 1,
+                    explanation: "Dropping anchors on white sand patches prevents breaking fragile corals that take decades to grow."
+                },
+                ar: {
+                    q: "أين هو المكان الأكثر أماناً لإلقاء المرساة بالقرب من الشعاب المرجانية؟",
+                    options: [
+                        "مباشرة فوق الشعاب المرجانية الصلبة",
+                        "في بقعة رملية بيضاء خالية من المرجان",
+                        "فوق المرجان المتفرع لكي تثبت المرساة بقوة"
+                    ],
+                    correct: 1,
+                    explanation: "إلقاء المرساة في البقع الرملية البيضاء يمنع تكسير الشعاب المرجانية التي تحتاج لعقود لتنمو."
+                }
+            },
+            {
+                en: {
+                    q: "Why is the Parrotfish (Hareed) important for Red Sea fishermen?",
+                    options: [
+                        "It eats algae that would otherwise smother and kill corals",
+                        "It eats baby Najil fish",
+                        "It builds anchors out of sand"
+                    ],
+                    correct: 0,
+                    explanation: "Parrotfish graze on algae, keeping coral reefs healthy so commercial fish like Najil and Hamour thrive."
+                },
+                ar: {
+                    q: "لماذا يُعد سمك الحريد مهماً لصيادي البحر الأحمر؟",
+                    options: [
+                        "لأنه يأكل الطحالب التي قد تخنق الشعاب المرجانية وتقتلها",
+                        "لأنه يأكل صغار سمك الناجل",
+                        "لأنه يبني حواجز رملية"
+                    ],
+                    correct: 0,
+                    explanation: "يتغذى الحريد على الطحالب، مما يبقي الشعاب المرجانية سليمة لتتكاثر فيها الأسماك التجارية مثل الناجل والهامور."
+                }
+            },
+            {
+                en: {
+                    q: "What should you do if you catch an undersized Najil (under 40 cm)?",
+                    options: [
+                        "Keep it hidden in the icebox",
+                        "Leave it on the deck in the sun",
+                        "Gently unhook it with wet hands and release it back into the sea"
+                    ],
+                    correct: 2,
+                    explanation: "Releasing juvenile fish allows them to grow and reproduce, securing higher catches for the future."
+                },
+                ar: {
+                    q: "ماذا يجب أن تفعل إذا اصطدت سمكة ناجل صغيرة (أقل من 40 سم)؟",
+                    options: [
+                        "إخفاؤها في صندوق الثلج",
+                        "تركها على سطح القارب",
+                        "فكها بلطف بيد مبللة وإعادتها فوراً إلى البحر"
+                    ],
+                    correct: 2,
+                    explanation: "إعادة الأسماك الصغيرة للبحر يمنحها فرصة للنمو والتكاثر، مما يضمن وفرة الصيد مستقبلاً."
+                }
+            },
+            {
+                en: {
+                    q: "What happens if an abandoned 'ghost net' is left on a coral reef?",
+                    options: [
+                        "It turns into coral after two weeks",
+                        "It continues trapping fish and smothering corals for years",
+                        "It helps fish hide from predators"
+                    ],
+                    correct: 1,
+                    explanation: "Ghost nets destroy marine life continuously. Always retrieve snagged gear or report it to authorities."
+                },
+                ar: {
+                    q: "ماذا يحدث عند ترك شبكة صيد مهجورة (شبكة شبح) فوق الشعاب المرجانية؟",
+                    options: [
+                        "تتحول إلى مرجان بعد أسبوعين",
+                        "تستمر في صيد الأسماك وخنق المرجان لسنوات طويلة",
+                        "تساعد الأسماك على الاختباء"
+                    ],
+                    correct: 1,
+                    explanation: "الشباك المهجورة تدمر الحياة البحرية باستمرار. احرص دائماً على انتشال شباكك أو الإبلاغ عنها."
+                }
+            }
+        ];
+
+        // Initialize App on Load
+        document.addEventListener('DOMContentLoaded', () => {
+            renderLearningCards();
+            selectRegion('tabuk');
+            renderSpeciesGuide();
+            renderQuiz();
+        });
+
+        // Language Toggle Function
+        function toggleLanguage() {
+            currentLang = currentLang === 'en' ? 'ar' : 'en';
+            const htmlEl = document.documentElement;
+            const bodyEl = document.body;
+
+            if (currentLang === 'ar') {
+                htmlEl.setAttribute('lang', 'ar');
+                htmlEl.setAttribute('dir', 'rtl');
+                bodyEl.classList.add('rtl');
+                document.getElementById('langBtnText').textContent = 'English';
+            } else {
+                htmlEl.setAttribute('lang', 'en');
+                htmlEl.setAttribute('dir', 'ltr');
+                bodyEl.classList.remove('rtl');
+                document.getElementById('langBtnText').textContent = 'العربية';
+            }
+
+            // Update static translations
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (i18n[currentLang][key]) {
+                    el.textContent = i18n[currentLang][key];
+                }
+            });
+
+            // Re-render dynamic sections
+            renderLearningCards();
+            selectRegion(currentRegion);
+            renderSpeciesGuide();
+            renderQuiz();
+        }
+
+        // Tab Switching
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
+            document.getElementById(`section-${tabId}`).classList.remove('hidden');
+
+            document.querySelectorAll('.nav-tab').forEach(btn => {
+                btn.classList.remove('border-coralOrange', 'text-white');
+                btn.classList.add('border-transparent', 'text-cyan-200');
+            });
+
+            const activeBtn = document.getElementById(`tab-${tabId}`);
+            activeBtn.classList.remove('border-transparent', 'text-cyan-200');
+            activeBtn.classList.add('border-coralOrange', 'text-white');
+        }
+
+        // Add Points Helper
+        function addPoints(pts) {
+            guardianPoints += pts;
+            document.getElementById('headerPoints').textContent = guardianPoints;
+        }
+
+        // Render Learning Cards
+        function renderLearningCards() {
+            const container = document.getElementById('learningCardsContainer');
+            container.innerHTML = '';
+
+            learningModules.forEach((mod, index) => {
+                const content = mod[currentLang];
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80 card-hover cursor-pointer flex flex-col justify-between';
+                card.onclick = () => openModuleModal(index);
+
+                card.innerHTML = `
+                    <div>
+                        <div class="w-12 h-12 rounded-xl ${mod.color} flex items-center justify-center mb-4 text-xl">
+                            <i class="fa-solid ${mod.icon}"></i>
+                        </div>
+                        <h4 class="font-bold text-lg text-seaDeep mb-2">${content.title}</h4>
+                        <p class="text-sm text-slate-600 leading-relaxed">${content.summary}</p>
+                    </div>
+                    <div class="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-seaMid">
+                        <span>${currentLang === 'en' ? 'Read Action Steps' : 'اقرأ خطوات العمل'}</span>
+                        <i class="fa-solid ${currentLang === 'en' ? 'fa-arrow-right' : 'fa-arrow-left'}"></i>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Open Learning Detail Modal
+        function openModuleModal(index) {
+            const mod = learningModules[index][currentLang];
+            document.getElementById('modalTitle').textContent = mod.detailTitle;
+            
+            const formattedLines = mod.detailBody.split('\n').map(line => 
+                `<p class="p-3 bg-slate-50 rounded-xl border border-slate-100 text-slate-700 font-medium">${line}</p>`
+            ).join('');
+
+            document.getElementById('modalBody').innerHTML = formattedLines;
+            openModal();
+            addPoints(5);
+        }
+
+        // Anchor Simulator Logic
+        function testAnchor(choice) {
+            const box = document.getElementById('anchorFeedbackBox');
+            if (choice === 'coral') {
+                box.className = 'w-full md:w-96 bg-rose-50 border-2 border-rose-400 rounded-2xl p-5 text-center transition-all';
+                box.innerHTML = currentLang === 'en' 
+                    ? `<i class="fa-solid fa-circle-xmark text-3xl text-rose-600 mb-2"></i>
+                       <h5 class="font-bold text-rose-800 mb-1">High Coral Damage!</h5>
+                       <p class="text-xs text-rose-700">Dropping heavy metal anchors on coral crushes fragile polyps and drives fish away from this spot.</p>`
+                    : `<i class="fa-solid fa-circle-xmark text-3xl text-rose-600 mb-2"></i>
+                       <h5 class="font-bold text-rose-800 mb-1">ضرر كبير للشعاب المرجانية!</h5>
+                       <p class="text-xs text-rose-700">إلقاء المرساة فوق المرجان يحطم المستعمرات الحية ويطرد الأسماك من المنطقة لسنوات.</p>`;
+            } else if (choice === 'sand') {
+                addPoints(10);
+                box.className = 'w-full md:w-96 bg-emerald-50 border-2 border-emerald-400 rounded-2xl p-5 text-center transition-all';
+                box.innerHTML = currentLang === 'en' 
+                    ? `<i class="fa-solid fa-circle-check text-3xl text-emerald-600 mb-2"></i>
+                       <h5 class="font-bold text-emerald-800 mb-1">Great Choice! (+10 Pts)</h5>
+                       <p class="text-xs text-emerald-700">Anchoring in white sand holds your boat securely while keeping nearby coral reefs 100% intact.</p>`
+                    : `<i class="fa-solid fa-circle-check text-3xl text-emerald-600 mb-2"></i>
+                       <h5 class="font-bold text-emerald-800 mb-1">اختيار ممتاز! (+10 نقاط)</h5>
+                       <p class="text-xs text-emerald-700">الإرساء في الرمل الأبيض يثبت قاربك بأمان ويحافظ على سلامة الشعاب المرجانية المجاورة بنسبة 100%.</p>`;
+            } else if (choice === 'buoy') {
+                addPoints(15);
+                box.className = 'w-full md:w-96 bg-sky-50 border-2 border-sky-400 rounded-2xl p-5 text-center transition-all';
+                box.innerHTML = currentLang === 'en' 
+                    ? `<i class="fa-solid fa-award text-3xl text-sky-600 mb-2"></i>
+                       <h5 class="font-bold text-sky-800 mb-1">Gold Standard! (+15 Pts)</h5>
+                       <p class="text-xs text-sky-700">Mooring buoys eliminate seabed impact completely and save you time and effort hauling anchors!</p>`
+                    : `<i class="fa-solid fa-award text-3xl text-sky-600 mb-2"></i>
+                       <h5 class="font-bold text-sky-800 mb-1">المعيار الذهبي! (+15 نقطة)</h5>
+                       <p class="text-xs text-sky-700">استخدام عوامات الإرساء يمنع أي ضرر للقاع البحري ويوفر عليك جهد ووقت سحب المرساة!</p>`;
+            }
+        }
+
+        // Region Selector Logic
+        function selectRegion(regionKey) {
+            currentRegion = regionKey;
+            document.querySelectorAll('.reg-btn').forEach(btn => {
+                btn.classList.remove('bg-seaDeep', 'text-white');
+                btn.classList.add('bg-slate-100', 'text-slate-700');
+            });
+
+            const activeBtn = document.getElementById(`reg-${regionKey}`);
+            activeBtn.classList.remove('bg-slate-100', 'text-slate-700');
+            activeBtn.classList.add('bg-seaDeep', 'text-white');
+
+            const data = regionsData[regionKey][currentLang];
+            const container = document.getElementById('regionDetailsContainer');
+            
+            container.innerHTML = `
+                <h4 class="text-lg font-extrabold text-seaDeep mb-4">${data.name}</h4>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="bg-white p-4 rounded-xl shadow-xs border border-cyan-100">
+                        <div class="text-xs font-bold text-seaMid uppercase mb-1">
+                            <i class="fa-solid fa-water mr-1 rtl:ml-1"></i> ${currentLang === 'en' ? 'Reef Habitat' : 'البيئة المرجانية'}
+                        </div>
+                        <p class="text-sm text-slate-700">${data.corals}</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow-xs border border-cyan-100">
+                        <div class="text-xs font-bold text-emeraldEco uppercase mb-1">
+                            <i class="fa-solid fa-shield-halved mr-1 rtl:ml-1"></i> ${currentLang === 'en' ? 'Protected Zones' : 'المناطق المحمية'}
+                        </div>
+                        <p class="text-sm text-slate-700">${data.rules}</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow-xs border border-cyan-100">
+                        <div class="text-xs font-bold text-coralPink uppercase mb-1">
+                            <i class="fa-solid fa-calendar-days mr-1 rtl:ml-1"></i> ${currentLang === 'en' ? 'Seasonal Rules' : 'الأنظمة الموسمية'}
+                        </div>
+                        <p class="text-sm text-slate-700">${data.season}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Render Species Guide
+        function renderSpeciesGuide() {
+            const container = document.getElementById('speciesContainer');
+            container.innerHTML = '';
+
+            speciesData.forEach(item => {
+                const info = item[currentLang];
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-2xl p-5 shadow-sm border border-slate-200 flex items-start gap-4 card-hover';
+                card.innerHTML = `
+                    <div class="w-14 h-14 rounded-2xl bg-seaDeep text-sandGold flex items-center justify-center flex-shrink-0 text-2xl shadow-inner">
+                        <i class="fa-solid ${item.icon}"></i>
+                    </div>
+                    <div class="flex-1">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                            <h4 class="font-bold text-seaDeep text-base">${info.name}</h4>
+                            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${item.badgeColor}">${info.minSize}</span>
+                        </div>
+                        <p class="text-xs font-semibold text-seaMid mb-2">${info.status}</p>
+                        <p class="text-sm text-slate-600 leading-relaxed">${info.tip}</p>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Render Quiz
+        function renderQuiz() {
+            const container = document.getElementById('quizContent');
+            
+            if (quizStep >= quizQuestions.length) {
+                const passed = quizScore >= 3;
+                container.innerHTML = `
+                    <div class="text-center py-6 space-y-4">
+                        <div class="w-20 h-20 rounded-full ${passed ? 'bg-emerald-100 text-emerald-600' : 'bg-amber-100 text-amber-600'} flex items-center justify-center mx-auto text-4xl">
+                            <i class="fa-solid ${passed ? 'fa-certificate' : 'fa-rotate-right'}"></i>
+                        </div>
+                        <h4 class="text-2xl font-extrabold text-seaDeep">
+                            ${passed 
+                                ? (currentLang === 'en' ? 'Congratulations, Red Sea Coral Guardian!' : 'مبارك لك يا حارس شعاب البحر الأحمر!') 
+                                : (currentLang === 'en' ? 'Almost There! Try Again' : 'اقتربت من النجاح! حاول مرة أخرى')}
+                        </h4>
+                        <p class="text-slate-600 font-medium">
+                            ${currentLang === 'en' 
+                                ? `You scored ${quizScore} out of ${quizQuestions.length}` 
+                                : `حصلت على ${quizScore} من أصل ${quizQuestions.length}`}
+                        </p>
+                        ${passed ? `
+                            <div class="bg-gradient-to-r from-seaDeep to-seaMid text-white p-5 rounded-2xl max-w-sm mx-auto shadow-lg border border-cyan-300/30">
+                                <p class="text-xs uppercase tracking-widest text-sandGold font-bold mb-1">${currentLang === 'en' ? 'OFFICIAL BADGE' : 'شارة معتمدة'}</p>
+                                <p class="text-lg font-extrabold">${currentLang === 'en' ? 'Sustainable Red Sea Fisherman' : 'صياد البحر الأحمر المستدام'}</p>
+                                <p class="text-xs text-cyan-200 mt-1">${currentLang === 'en' ? 'Protecting Saudi Coral Reefs' : 'حماية الشعاب المرجانية السعودية'}</p>
+                            </div>
+                        ` : ''}
+                        <button onclick="resetQuiz()" class="mt-4 bg-seaMid hover:bg-seaDeep text-white font-bold py-2.5 px-6 rounded-xl text-sm transition cursor-pointer">
+                            ${currentLang === 'en' ? 'Retake Quiz' : 'إعادة الاختبار'}
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            const qData = quizQuestions[quizStep][currentLang];
+            container.innerHTML = `
+                <div class="flex items-center justify-between text-xs font-bold text-slate-400 uppercase">
+                    <span>${currentLang === 'en' ? `Question ${quizStep + 1} of ${quizQuestions.length}` : `السؤال ${quizStep + 1} من ${quizQuestions.length}`}</span>
+                    <span>${currentLang === 'en' ? `Score: ${quizScore}` : `النتيجة: ${quizScore}`}</span>
+                </div>
+                <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                    <div class="bg-coralOrange h-full transition-all duration-300" style="width: ${((quizStep) / quizQuestions.length) * 100}%"></div>
+                </div>
+                <h4 class="text-lg font-bold text-seaDeep pt-2">${qData.q}</h4>
+                <div class="space-y-3" id="quizOptions">
+                    ${qData.options.map((opt, idx) => `
+                        <button onclick="handleAnswer(${idx})" class="w-full text-start p-4 rounded-xl border-2 border-slate-200 hover:border-seaMid hover:bg-sky-50/50 font-semibold text-sm text-slate-700 transition cursor-pointer">
+                            ${opt}
+                        </button>
+                    `).join('')}
+                </div>
+                <div id="quizFeedback" class="hidden p-4 rounded-xl text-sm"></div>
+            `;
+        }
+
+        function handleAnswer(selectedIdx) {
+            const qData = quizQuestions[quizStep][currentLang];
+            const optionsDiv = document.getElementById('quizOptions');
+            const feedbackDiv = document.getElementById('quizFeedback');
+            const buttons = optionsDiv.querySelectorAll('button');
+
+            buttons.forEach((btn, idx) => {
+                btn.disabled = true;
+                btn.classList.remove('hover:border-seaMid', 'hover:bg-sky-50/50');
+                if (idx === qData.correct) {
+                    btn.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-900');
+                } else if (idx === selectedIdx) {
+                    btn.classList.add('border-rose-500', 'bg-rose-50', 'text-rose-900');
+                }
+            });
+
+            if (selectedIdx === qData.correct) {
+                quizScore++;
+                addPoints(20);
+                feedbackDiv.className = 'p-4 rounded-xl text-sm bg-emerald-50 border border-emerald-200 text-emerald-800 mt-4';
+                feedbackDiv.innerHTML = `<strong>${currentLang === 'en' ? 'Correct! (+20 Pts)' : 'إجابة صحيحة! (+20 نقطة)'}</strong> ${qData.explanation}`;
+            } else {
+                feedbackDiv.className = 'p-4 rounded-xl text-sm bg-rose-50 border border-rose-200 text-rose-800 mt-4';
+                feedbackDiv.innerHTML = `<strong>${currentLang === 'en' ? 'Not quite.' : 'إجابة غير صحيحة.'}</strong> ${qData.explanation}`;
+            }
+
+            feedbackDiv.classList.remove('hidden');
+
+            const nextBtn = document.createElement('button');
+            nextBtn.className = 'mt-4 w-full bg-seaDeep hover:bg-seaMid text-white font-bold py-3 rounded-xl text-sm transition cursor-pointer';
+            nextBtn.textContent = currentLang === 'en' ? 'Next Question' : 'السؤال التالي';
+            nextBtn.onclick = () => {
+                quizStep++;
+                renderQuiz();
+            };
+            feedbackDiv.appendChild(nextBtn);
+        }
+
+        function resetQuiz() {
+            quizStep = 0;
+            quizScore = 0;
+            renderQuiz();
+        }
+
+        // Report Modal Simulator
+        function showReportModal() {
+            document.getElementById('modalTitle').textContent = currentLang === 'en' 
+                ? 'Log Reef / Ghost Net Report' 
+                : 'تسجيل بلاغ عن شباك مهجورة أو ضرر مرجاني';
+
+            document.getElementById('modalBody').innerHTML = `
+                <div class="space-y-3">
+                    <p class="text-xs text-slate-500">
+                        ${currentLang === 'en' 
+                            ? 'Share location details to alert Red Sea environmental teams (MEWA / NCW).' 
+                            : 'شارك تفاصيل الموقع لتنبيه فرق حماية البيئة في البحر الأحمر.'}
+                    </p>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">${currentLang === 'en' ? 'Issue Type' : 'نوع البلاغ'}</label>
+                        <select class="w-full p-2.5 rounded-xl border border-slate-300 text-sm bg-white">
+                            <option>${currentLang === 'en' ? 'Abandoned Ghost Net on Coral' : 'شبكة صيد مهجورة عالقة بالمرجان'}</option>
+                            <option>${currentLang === 'en' ? 'Damaged Mooring Buoy' : 'عوامة إرساء تالفة'}</option>
+                            <option>${currentLang === 'en' ? 'Coral Bleaching / Damage' : 'ابيضاض أو تضرر الشعاب المرجانية'}</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">${currentLang === 'en' ? 'Nearest Port / Landmark' : 'أقرب مرسى أو معلم'}</label>
+                        <input type="text" placeholder="${currentLang === 'en' ? 'e.g., Umluj North Reefs' : 'مثال: شعاب أملج الشمالية'}" class="w-full p-2.5 rounded-xl border border-slate-300 text-sm">
+                    </div>
+                    <button onclick="submitSimulatedReport()" class="w-full bg-emeraldEco hover:bg-teal-700 text-white font-bold py-2.5 rounded-xl text-sm transition cursor-pointer">
+                        ${currentLang === 'en' ? 'Submit Report (+25 Pts)' : 'إرسال البلاغ (+25 نقطة)'}
+                    </button>
+                </div>
+            `;
+            openModal();
+        }
+
+        function submitSimulatedReport() {
+            addPoints(25);
+            document.getElementById('modalBody').innerHTML = `
+                <div class="text-center py-4 space-y-2">
+                    <i class="fa-solid fa-circle-check text-4xl text-emeraldEco"></i>
+                    <h5 class="font-bold text-seaDeep text-base">${currentLang === 'en' ? 'Report Logged! Thank You, Guardian.' : 'تم تسجيل البلاغ! شكراً لك يا حارس البحر.'}</h5>
+                    <p class="text-xs text-slate-600">${currentLang === 'en' ? 'For immediate emergencies at sea, always call 911 or 994.' : 'للحالات الطارئة في البحر، يرجى الاتصال دائماً على 911 أو 994.'}</p>
+                </div>
+            `;
+        }
+
+        // Web Speech API for Accessibility (Voice Tips for Fishermen)
+        function playVoiceTip() {
+            const statusEl = document.getElementById('audioStatus');
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const text = currentLang === 'en'
+                    ? "Peace be upon you, Captain. Remember: always drop your anchor on white sand patches, never on living coral. Protecting the reef today guarantees abundant Najil and Hamour tomorrow."
+                    : "السلام عليكم يا نوخذة. تذكّر دائماً: ألقِ المرساة في البقع الرملية البيضاء، وتجنب الشعاب المرجانية الحية. حمايتك للشعاب اليوم تضمن وفرة الناجل والهامور غداً.";
+                
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = currentLang === 'ar' ? 'ar-SA' : 'en-US';
+                utterance.rate = 0.95;
+
+                utterance.onstart = () => {
+                    statusEl.textContent = currentLang === 'en' ? 'Speaking tip...' : 'جاري تشغيل النصيحة...';
+                };
+                utterance.onend = () => {
+                    statusEl.textContent = '';
+                };
+                window.speechSynthesis.speak(utterance);
+            } else {
+                statusEl.textContent = currentLang === 'en' ? 'Audio not supported on this browser.' : 'الصوت غير مدعوم في هذا المتصفح.';
+            }
+        }
+
+        // Modal Helpers
+        function openModal() {
+            const modal = document.getElementById('appModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('appModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+    </script>
+
+    <!-- Gemini Live API Real-Time Native Audio Module -->
+    <script type="module">
+        import { GoogleGenAI, Modality } from 'https://esm.sh/@google/genai@1.3.0';
+
+        // Audio & Live Session State
+        let liveSessionPromise = null;
+        let activeSessionObj = null;
+        let inputAudioContext = null;
+        let outputAudioContext = null;
+        let micStream = null;
+        let nextStartTime = 0;
+        const activeSources = new Set();
+        let currentInputTranscript = '';
+        let currentOutputTranscript = '';
+
+        // Inline AudioWorklet processor to capture 16kHz microphone PCM frames
+        const recorderWorkletCode = `
+            class RecorderProcessor extends AudioWorkletProcessor {
+                process(inputs) {
+                    const input = inputs[0];
+                    if (input && input.length > 0) {
+                        this.port.postMessage(input[0]);
+                    }
+                    return true;
+                }
+            }
+            registerProcessor('recorder-processor', RecorderProcessor);
+        `;
+
+        // Manual Base64 Encode & Decode Helpers (per Live API spec)
+        function encodeBase64(bytes) {
+            let binary = '';
+            const len = bytes.byteLength;
+            for (let i = 0; i < len; i++) {
+                binary += String.fromCharCode(bytes[i]);
+            }
+            return btoa(binary);
+        }
+
+        function decodeBase64(base64) {
+            const binaryString = atob(base64);
+            const len = binaryString.length;
+            const bytes = new Uint8Array(len);
+            for (let i = 0; i < len; i++) {
+                bytes[i] = binaryString.charCodeAt(i);
+            }
+            return bytes;
+        }
+
+        async function decodePcmAudioData(data, ctx, sampleRate, numChannels) {
+            const dataInt16 = new Int16Array(data.buffer);
+            const frameCount = dataInt16.length / numChannels;
+            const buffer = ctx.createBuffer(numChannels, frameCount, sampleRate);
+            for (let channel = 0; channel < numChannels; channel++) {
+                const channelData = buffer.getChannelData(channel);
+                for (let i = 0; i < frameCount; i++) {
+                    channelData[i] = dataInt16[i * numChannels + channel] / 32768.0;
+                }
+            }
+            return buffer;
+        }
+
+        function createPcmBlob(float32Data) {
+            const l = float32Data.length;
+            const int16 = new Int16Array(l);
+            for (let i = 0; i < l; i++) {
+                int16[i] = Math.max(-32768, Math.min(32767, float32Data[i] * 32768));
+            }
+            return {
+                data: encodeBase64(new Uint8Array(int16.buffer)),
+                mimeType: 'audio/pcm;rate=16000'
+            };
+        }
+
+        function updateLiveUI(state) {
+            const statusText = document.getElementById('liveStatusText');
+            const subStatus = document.getElementById('liveSubStatus');
+            const startBtn = document.getElementById('startLiveBtn');
+            const stopBtn = document.getElementById('stopLiveBtn');
+            const micIcon = document.getElementById('liveMicIcon');
+            const pulseRing = document.getElementById('livePulseRing');
+
+            if (state === 'connecting') {
+                statusText.textContent = currentLang === 'en' ? 'Connecting to Nakhuda AI...' : 'جاري الاتصال بالنوخذة الذكي...';
+                subStatus.textContent = currentLang === 'en' ? 'Allow microphone access when prompted' : 'يرجى السماح باستخدام الميكروفون';
+                startBtn.disabled = true;
+            } else if (state === 'connected') {
+                statusText.textContent = currentLang === 'en' ? 'Connected • Listening Live' : 'متصل الآن • تفضل بالتحدث';
+                subStatus.textContent = currentLang === 'en' ? 'Speak in Arabic or English — interrupt anytime' : 'تحدث بالعربية أو الإنجليزية بحرية';
+                startBtn.classList.add('hidden');
+                startBtn.disabled = false;
+                stopBtn.classList.remove('hidden');
+                micIcon.className = 'fa-solid fa-microphone text-4xl text-coralOrange animate-pulse';
+                pulseRing.classList.add('ring-4', 'ring-coralOrange/50', 'scale-105');
+            } else {
+                statusText.textContent = currentLang === 'en' ? 'Ready to Connect' : 'جاهز للاتصال الصوتي';
+                subStatus.textContent = currentLang === 'en' ? 'Tap Start Voice Call and speak naturally in Saudi Arabic or English' : 'اضغط على بدء المكالمة الصوتية وتحدث بشكل طبيعي';
+                startBtn.classList.remove('hidden');
+                startBtn.disabled = false;
+                stopBtn.classList.add('hidden');
+                micIcon.className = 'fa-solid fa-microphone-slash text-4xl text-cyan-200';
+                pulseRing.classList.remove('ring-4', 'ring-coralOrange/50', 'scale-105');
+            }
+        }
+
+        function appendTranscriptMessage(role, text) {
+            if (!text || !text.trim()) return;
+            const box = document.getElementById('liveTranscriptBox');
+            if (box.querySelector('p.italic')) {
+                box.innerHTML = '';
+            }
+            const div = document.createElement('div');
+            const isUser = role === 'user';
+            div.className = `p-2.5 rounded-xl text-xs leading-relaxed ${
+                isUser 
+                    ? 'bg-sky-50 text-seaDeep border border-sky-100 ms-6' 
+                    : 'bg-emerald-50 text-emerald-950 border border-emerald-100 me-6'
+            }`;
+            const label = isUser 
+                ? (currentLang === 'en' ? 'You (Captain):' : 'أنت (النوخذة):')
+                : (currentLang === 'en' ? 'Nakhuda AI:' : 'النوخذة الذكي:');
+            div.innerHTML = `<span class="font-bold block mb-0.5">${label}</span><span>${text}</span>`;
+            box.appendChild(div);
+            box.scrollTop = box.scrollHeight;
+        }
+
+        window.clearTranscript = function() {
+            const box = document.getElementById('liveTranscriptBox');
+            box.innerHTML = `<p class="text-xs text-slate-400 italic text-center py-8">${
+                currentLang === 'en' 
+                    ? 'Your live conversation with Nakhuda AI will appear here...' 
+                    : 'ستظهر هنا ترجمة ونص محادثتك المباشرة مع النوخذة الذكي...'
+            }</p>`;
+        };
+
+        window.startLiveVoiceSession = async function() {
+            try {
+                updateLiveUI('connecting');
+                const apiKey = ""; // Runtime-provided API key
+                const ai = new GoogleGenAI({ apiKey });
+
+                inputAudioContext = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: 16000 });
+                outputAudioContext = new (window.AudioContext || window.webkitAudioContext)();
+
+                const workletBlob = new Blob([recorderWorkletCode], { type: 'application/javascript' });
+                const workletUrl = URL.createObjectURL(workletBlob);
+                await inputAudioContext.audioWorklet.addModule(workletUrl);
+
+                const outputNode = outputAudioContext.createGain();
+                outputNode.connect(outputAudioContext.destination);
+
+                micStream = await navigator.mediaDevices.getUserMedia({
+                    audio: {
+                        channelCount: 1,
+                        echoCancellation: true,
+                        noiseSuppression: true,
+                        autoGainControl: true
+                    }
+                });
+
+                nextStartTime = 0;
+                currentInputTranscript = '';
+                currentOutputTranscript = '';
+
+                const sessionPromise = ai.live.connect({
+                    model: 'gemini-3.1-flash-live-preview',
+                    callbacks: {
+                        onopen: () => {
+                            updateLiveUI('connected');
+                            if (typeof addPoints === 'function') addPoints(10);
+
+                            const source = inputAudioContext.createMediaStreamSource(micStream);
+                            const recorder = new AudioWorkletNode(inputAudioContext, 'recorder-processor');
+
+                            recorder.port.onmessage = (event) => {
+                                const pcmBlob = createPcmBlob(event.data);
+                                sessionPromise.then((session) => {
+                                    session.sendRealtimeInput({ audio: pcmBlob });
+                                });
+                            };
+
+                            source.connect(recorder);
+                            recorder.connect(inputAudioContext.destination);
+                        },
+                        onmessage: async (message) => {
+                            // Handle incoming audio chunks
+                            const base64Audio = message.serverContent?.modelTurn?.parts?.[0]?.inlineData?.data;
+                            if (base64Audio && outputAudioContext) {
+                                nextStartTime = Math.max(nextStartTime, outputAudioContext.currentTime);
+                                const audioBuffer = await decodePcmAudioData(
+                                    decodeBase64(base64Audio),
+                                    outputAudioContext,
+                                    24000,
+                                    1
+                                );
+                                const source = outputAudioContext.createBufferSource();
+                                source.buffer = audioBuffer;
+                                source.connect(outputNode);
+                                source.addEventListener('ended', () => {
+                                    activeSources.delete(source);
+                                });
+                                source.start(nextStartTime);
+                                nextStartTime += audioBuffer.duration;
+                                activeSources.add(source);
+                            }
+
+                            // Handle user interruption
+                            if (message.serverContent?.interrupted) {
+                                for (const src of activeSources.values()) {
+                                    try { src.stop(); } catch (e) {}
+                                    activeSources.delete(src);
+                                }
+                                nextStartTime = 0;
+                            }
+
+                            // Handle real-time transcriptions
+                            if (message.serverContent?.inputTranscription?.text) {
+                                currentInputTranscript += message.serverContent.inputTranscription.text;
+                            }
+                            if (message.serverContent?.outputTranscription?.text) {
+                                currentOutputTranscript += message.serverContent.outputTranscription.text;
+                            }
+                            if (message.serverContent?.turnComplete) {
+                                const finalUserText = currentInputTranscript;
+                                const finalModelText = currentOutputTranscript;
+                                currentInputTranscript = '';
+                                currentOutputTranscript = '';
+                                if (finalUserText) appendTranscriptMessage('user', finalUserText);
+                                if (finalModelText) appendTranscriptMessage('model', finalModelText);
+                            }
+                        },
+                        onerror: () => {
+                            stopLiveVoiceSession();
+                        },
+                        onclose: () => {
+                            updateLiveUI('disconnected');
+                        }
+                    },
+                    config: {
+                        responseModalities: [Modality.AUDIO],
+                        speechConfig: {
+                            voiceConfig: { prebuiltVoiceConfig: { voiceName: 'Orus' } }
+                        },
+                        inputAudioTranscription: {},
+                        outputAudioTranscription: {},
+                        systemInstruction: `You are "Nakhuda AI" (النوخذة الذكي), a respectful, warm, and deeply knowledgeable Saudi Red Sea marine conservation advisor and master fisherman mentor.
+Your mission is to educate and assist fishermen in Saudi Arabia (across Tabuk, NEOM, Umluj, Yanbu, Jeddah, Thuwal, Al-Lith, and Farasan Islands) on coral reef protection and sustainable fishing.
+Guidelines:
+- Speak naturally in warm Saudi/Hijazi Arabic when the user speaks Arabic, or clear friendly English when the user speaks English.
+- Keep answers concise, practical, and easy to understand while out on a boat (2-4 sentences per turn unless asked for more detail).
+- Know key MEWA & NCW regulations: Najil minimum size is 40 cm, Shaour is 28 cm, Hareed (Parrotfish) is 25 cm and eats algae that would otherwise kill coral, Tarbani (Napoleon Wrasse) is strictly protected, Najil/Taradi spawning ban is in April–May, and anchors must only be dropped on white sandy patches or tied to mooring buoys—never on living coral.`
+                    }
+                });
+
+                liveSessionPromise = sessionPromise;
+                activeSessionObj = await sessionPromise;
+            } catch (err) {
+                updateLiveUI('disconnected');
+                appendTranscriptMessage('model', currentLang === 'en'
+                    ? 'Could not access microphone or start live session. Please check browser microphone permissions.'
+                    : 'تعذر الوصول إلى الميكروفون أو بدء الجلسة الصوتية. يرجى التحقق من أذونات الميكروفون.');
+            }
+        };
+
+        window.stopLiveVoiceSession = function() {
+            if (activeSessionObj) {
+                try { activeSessionObj.close(); } catch (e) {}
+                activeSessionObj = null;
+            }
+            liveSessionPromise = null;
+
+            if (micStream) {
+                micStream.getTracks().forEach(track => track.stop());
+                micStream = null;
+            }
+            for (const src of activeSources.values()) {
+                try { src.stop(); } catch (e) {}
+                activeSources.delete(src);
+            }
+            if (inputAudioContext) {
+                try { inputAudioContext.close(); } catch (e) {}
+                inputAudioContext = null;
+            }
+            if (outputAudioContext) {
+                try { outputAudioContext.close(); } catch (e) {}
+                outputAudioContext = null;
+            }
+            updateLiveUI('disconnected');
+        };
+
+        window.sendQuickLiveText = async function(text) {
+            if (!liveSessionPromise) {
+                await window.startLiveVoiceSession();
+            }
+            if (liveSessionPromise) {
+                appendTranscriptMessage('user', text);
+                liveSessionPromise.then((session) => {
+                    session.sendRealtimeInput({ text });
+                });
+            }
+        };
+    </script>
+</body>
+</html>
